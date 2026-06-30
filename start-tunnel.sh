@@ -1,0 +1,1 @@
+ cloudflared tunnel --config ~/.cloudflared/connect-config.yml run

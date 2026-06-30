@@ -1,0 +1,45 @@
+port: 7000
+pid: "./data/mcp-gateway.pid"
+reload_interval: 600s
+reload_switch: true
+
+logger:
+  level: "info"
+  format: "console"
+  output: "stdout"
+  stacktrace: false
+
+storage:
+  type: "db"
+  database:
+    type: "sqlite"
+    dbname: "./data/unla.db"
+
+notifier:
+  role: "receiver"
+  type: "signal"
+  signal:
+    signal: "SIGHUP"
+    pid: "./data/mcp-gateway.pid"
+
+session:
+  type: "memory"
+
+auth:
+  cors:
+    allowOrigins:
+      - "*"
+    allowMethods:
+      - "GET"
+      - "POST"
+      - "PUT"
+      - "OPTIONS"
+    allowHeaders:
+      - "Content-Type"
+      - "Authorization"
+      - "Mcp-Session-Id"
+      - "mcp-protocol-version"
+    exposeHeaders:
+      - "Mcp-Session-Id"
+      - "mcp-protocol-version"
+    allowCredentials: true
